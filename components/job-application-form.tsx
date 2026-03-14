@@ -28,6 +28,8 @@ export default function JobApplicationForm() {
       pinCode: "",
       higherQualification: "",
       declaration: false,
+      city: "",
+      state: "",
     },
   });
 
@@ -48,6 +50,8 @@ export default function JobApplicationForm() {
       formData.append("higherQualification", data.higherQualification);
       formData.append("address", data.address);
       formData.append("declaration", String(data.declaration));
+      formData.append("city", data.city);
+      formData.append("state", data.state);
 
       if (data.resume && data.resume[0]) {
         formData.append("resume", data.resume[0]);
@@ -129,7 +133,7 @@ export default function JobApplicationForm() {
                   )}
                 />
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols- 1 sm:grid-cols-2 gap-5">
                   <FormField
                     control={form.control}
                     name="email"
@@ -222,6 +226,52 @@ export default function JobApplicationForm() {
                     )}
                   />
                 </div>
+                {/* CITY STATE */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <FormField
+                    control={form.control}
+                    name="city"
+                    render={({ field }) => (
+                      <Field
+                        label="City"
+                        error={errors.city?.message}
+                        required
+                      >
+                        <StyledInput
+                          {...field}
+                          type="city"
+                          placeholder="Enter your highest qualification"
+                          error={errors.city}
+                        />
+                      </Field>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="state"
+                    render={({ field }) => (
+                      <Field
+                        label="State"
+                        error={errors.state?.message}
+                        required
+                      >
+                        <div className="relative">
+                          <input
+                            {...field}
+                            maxLength={10}
+                            type="tel"
+                            placeholder="Enter your pin code"
+                            className={`w-full h-11 px-3.5 rounded-lg border text-sm text-slate-800 bg-white outline-none transition-all
+                            placeholder:text-slate-300
+                            focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500
+                            ${errors.state ? "border-rose-300 bg-rose-50/30" : "border-slate-200 hover:border-slate-300"}
+                          `}
+                          />
+                        </div>
+                      </Field>
+                    )}
+                  />
+                </div>
                 <FormField
                   control={form.control}
                   name="address"
@@ -234,8 +284,6 @@ export default function JobApplicationForm() {
                       <div className="relative">
                         <input
                           {...field}
-                          maxLength={10}
-                          type="tel"
                           placeholder="Gurugram, Rohtak etc..."
                           className={`w-full h-11 px-3.5 rounded-lg border text-sm text-slate-800 bg-white outline-none transition-all
                             placeholder:text-slate-300
@@ -259,7 +307,7 @@ export default function JobApplicationForm() {
                     control={form.control}
                     name="resume"
                     render={({ field }) => (
-                      <Field label="Resume / CV">
+                      <Field label="Resume / CV (optional)">
                         <FileUploader onChange={field.onChange} />
                       </Field>
                     )}

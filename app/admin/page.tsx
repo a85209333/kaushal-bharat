@@ -11,6 +11,8 @@ type Application = {
   address: string;
   declaration: boolean;
   submittedAt: string;
+  city: string;
+  state: string;
   resume?: { asset?: { url?: string } };
 };
 
@@ -188,6 +190,12 @@ function ApplicationsTable({ onLogout }: { onLogout: () => void }) {
                       Resume
                     </th>
                     <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                      City
+                    </th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                      State
+                    </th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                       Submitted
                     </th>
                   </tr>
@@ -232,6 +240,12 @@ function ApplicationsTable({ onLogout }: { onLogout: () => void }) {
                           </span>
                         )}
                       </td>
+                      <td className="px-4 py-3 text-muted-foreground">
+                        {app.city}
+                      </td>
+                      <td className="px-4 py-3 text-muted-foreground">
+                        {app.state}
+                      </td> 
                       <td className="px-4 py-3 text-muted-foreground whitespace-nowrap text-xs">
                         {app.submittedAt
                           ? new Date(app.submittedAt).toLocaleDateString(

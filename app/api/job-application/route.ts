@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { createClient } from "next-sanity";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -21,6 +22,9 @@ export async function POST(req: NextRequest) {
     const address = formData.get("address");
     const declaration = formData.get("declaration") === "true";
     const resumeFile = formData.get("resume") as File | null;
+    const city = formData.get("city");
+    const state = formData.get("state");
+
 
     let resumeAsset:
       | { _type: "file"; asset: { _type: "reference"; _ref: string } }
@@ -53,6 +57,8 @@ export async function POST(req: NextRequest) {
       higherQualification,
       address,
       declaration,
+      city,
+      state,
       submittedAt: new Date().toISOString(),
       ...(resumeAsset && { resume: resumeAsset }),
     });

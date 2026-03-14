@@ -16,6 +16,8 @@ export const jobSchema = z.object({
   declaration: z
     .boolean()
     .refine((v) => v === true, "You must accept the declaration to proceed"),
+  city: z.string().min(2, "Enter your city"),
+  state: z.string().min(2, "Enter your state"),
 });
 
 export type FormValues = z.infer<typeof jobSchema>;
