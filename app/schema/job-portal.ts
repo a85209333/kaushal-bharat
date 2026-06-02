@@ -11,13 +11,14 @@ export const jobSchema = z.object({
   phone: z
     .string()
     .regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number"),
-  address: z.string().min(10, "Please enter your full address"),
+  address: z.string().min(1, "Please enter your full address"),
+  city: z.string().min(1, "Enter your city"),
+  state: z.string().min(1, "Enter your state"),
   resume: z.any().optional(),
+  status: z.enum(["pending", "paid"]).default("pending").optional(),
   declaration: z
     .boolean()
     .refine((v) => v === true, "You must accept the declaration to proceed"),
-  city: z.string().min(2, "Enter your city"),
-  state: z.string().min(2, "Enter your state"),
 });
 
 export type FormValues = z.infer<typeof jobSchema>;

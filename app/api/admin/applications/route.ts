@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import { createClient } from "next-sanity";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -21,7 +20,7 @@ export async function GET(req: NextRequest) {
   const applications = await readClient.fetch(
     `*[_type == "jobApplication"] | order(submittedAt desc) {
       _id, fullName, email, phone, pinCode,
-      higherQualification, address, city, state, declaration, submittedAt,
+      higherQualification, address, city, state, declaration, submittedAt, paymentStatus, paymentScreenshot { asset-> { url } },
       resume { asset-> { url } }
     }`,
   );
